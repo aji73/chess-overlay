@@ -1,0 +1,13 @@
+.venv/
+.env
+bin/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.chess_overlay_config.json
+templates/calibrated/
+templates/default/
+.DS_Store
+build/
+dist/
+*.egg-info/
