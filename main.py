@@ -14,6 +14,12 @@ from paths import get_exe_dir, get_user_data_dir, is_frozen
 
 def run_cli_fen(fen: str) -> int:
     """Analyze a single FEN string in the terminal using local Stockfish (no API calls)."""
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
     with StockfishEngine() as engine:
         analysis = engine.analyze(fen)
 
